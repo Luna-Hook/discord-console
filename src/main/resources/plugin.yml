@@ -1,0 +1,13 @@
+name: DiscordConsole
+version: ${version}
+main: dev.arnav.discordconsole.DiscordConsolePlugin
+api-version: '1.21'
+authors: [Luna Hook]
+commands:
+  discordconsole:
+    description: Reload or inspect the DiscordConsole bridge
+    usage: /discordconsole reload|status
+    permission: discordconsole.admin
+permissions:
+  discordconsole.admin:
+    default: op

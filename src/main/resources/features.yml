@@ -1,0 +1,97 @@
+# DiscordConsole feature settings
+#
+# This file controls how the Discord bridge behaves after the plugin connects.
+# `config.yml` is for IDs, tokens, and core Discord setup.
+# `features.yml` is for behavior, formatting, filtering, and quality-of-life options.
+
+relay:
+  # Master toggle for sending console output to Discord.
+  # If false, no logs are mirrored to the Discord console channel.
+  enabled: true
+
+  # Minimum log level to relay.
+  # Valid values usually include: TRACE, DEBUG, INFO, WARN, ERROR, FATAL.
+  # Example: INFO means INFO/WARN/ERROR/FATAL are sent, but DEBUG is ignored.
+  minimum-level: "INFO"
+
+  # Number of console lines to group together before sending to Discord.
+  # Higher values reduce spam but can make messages feel less live.
+  batch-size: 15
+
+  # How often, in Minecraft ticks, the plugin flushes queued log lines to Discord.
+  # 20 ticks = about 1 second.
+  flush-interval-ticks: 20
+
+  # Soft limit for each Discord message payload.
+  # Discord has strict message length limits, so long logs are split automatically.
+  # 1800 leaves room for code block formatting.
+  discord-message-limit: 1800
+
+  # If true, recent buffered logs are posted when the bot connects.
+  # Useful for seeing what happened during startup or reconnects.
+  send-startup-backlog: true
+
+  # Number of most recent console lines to remember in memory.
+  # These lines are used for startup backlog replay and /mctail.
+  startup-backlog-lines: 120
+
+commands:
+  prefix-mode:
+    # If true, Discord messages only become console commands when they start with the prefix below.
+    # Example: !say hello
+    enabled: true
+
+    # Prefix required before a Discord message is treated as a Minecraft console command.
+    # Change this if you want another trigger character or word.
+    prefix: "!"
+
+  plain-message-mode:
+    # If true, every normal message in the configured console channel is treated as a console command.
+    # This is powerful but risky because regular conversation would also run as commands.
+    # Recommended: keep false unless the channel is used only for commands.
+    enabled: false
+
+filters:
+  # Any log line containing one of these words/fragments will be blocked from Discord.
+  # Matching is case-insensitive.
+  blocked-keywords:
+    - "[Not Secure]"
+
+  # Optional regex patterns for blocking more specific log lines.
+  # Leave empty [] if you do not need regex filtering.
+  # Example: ".*issued server command:.*"
+  blocked-regex: []
+
+audit:
+  # If true, command usage can be mirrored to the optional audit channel from config.yml.
+  # This helps track who ran which console command from Discord.
+  enabled: true
+
+announcements:
+  # If true, the plugin posts startup/shutdown bridge messages in the console channel.
+  # This helps show when the Discord bridge connected or disconnected.
+  lifecycle-messages: true
+
+status:
+  # If true, the bot updates its Discord presence/status text.
+  presence-enabled: true
+
+  # Text shown as the bot's "Playing ..." status in Discord.
+  presence-text: "Paper 1.21.11 console bridge"
+
+feature-summary:
+  # This section is informational only.
+  # These values are not used by the plugin logic.
+  # They exist so you can quickly see the intended feature set at a glance.
+  relay-live-console: true
+  command-execution-from-channel: true
+  slash-command-execution: true
+  startup-backlog: true
+  batching: true
+  line-redaction: true
+  keyword-filtering: true
+  regex-filtering: true
+  audit-channel: true
+  lifecycle-announcements: true
+  bot-presence-status: true
+  long-message-splitting: true

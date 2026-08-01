@@ -1,0 +1,14 @@
+# v1.1.0
+discord:
+  bot-token: "YOUR_BOT_TOKEN_HERE"
+  application-id: "YOUR_APPLICATION_ID_HERE"
+  guild-id: "YOUR_GUILD_ID_HERE"
+  console-channel-id: "YOUR_CONSOLE_CHANNEL_ID_HERE"
+  audit-channel-id: ""
+
+security:
+  redact-strings:
+    - "YOUR_BOT_TOKEN_HERE"
+
+notes:
+  channel-behavior: "Anyone who can type in the configured console channel can run console-level commands. Lock down that Discord channel carefully."

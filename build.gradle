@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '9.0.0-beta4'
+}
+
+group = 'dev.lunahook.discordconsole'
+version = '1.1.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly 'org.apache.logging.log4j:log4j-core:2.24.3'
+    implementation 'net.dv8tion:JDA:5.6.1'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    def props = [version: version]
+    inputs.properties props
+    filteringCharset = 'UTF-8'
+    filesMatching(['plugin.yml']) {
+        expand props
+    }
+}
+
+shadowJar {
+    archiveClassifier.set('')
+    relocate 'net.dv8tion.jda', 'dev.arnav.discordconsole.lib.jda'
+    relocate 'okhttp3', 'dev.arnav.discordconsole.lib.okhttp3'
+    relocate 'okio', 'dev.arnav.discordconsole.lib.okio'
+    relocate 'com.fasterxml.jackson', 'dev.arnav.discordconsole.lib.jackson'
+    relocate 'gnu.trove', 'dev.arnav.discordconsole.lib.trove'
+    relocate 'org.jetbrains.annotations', 'dev.arnav.discordconsole.lib.annotations'
+}
+
+tasks.build {
+    dependsOn tasks.shadowJar
+}
